@@ -71,4 +71,9 @@ Do not dump four finished posts at once - they will all sound the same, and
 the user will edit none of them.
 
 This skill writes copy only. Publishing happens through the user's existing
-approved path, after an explicit yes to each post's exact text.
+approved path, after an explicit yes to each post's exact text. Drafted
+posts follow the same rules as `/li-post`: a blank line between every
+paragraph; at most three hashtags, on their own last line; named people
+and companies as real clickable LinkedIn tags, never plain `@text` and
+never an invented profile; links in the first comment unless the post is
+a video, clip, or livestream that needs the URL in-feed.

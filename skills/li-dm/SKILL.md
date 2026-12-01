@@ -82,3 +82,10 @@ The invite note with its character count, the first message, and both
 follow-ups with the day they go out. All humanized through `/li-human`. This
 skill writes copy only. Sending happens through the user's existing approved
 path, after an explicit yes to the exact text.
+
+Named people and companies must be real. Never invent a profile or a
+mutual connection. If a mention is used, it must be a real clickable
+LinkedIn tag, never plain `@text`; if the path cannot resolve tags, leave
+names as written. Blank line between every paragraph in a multi-paragraph
+message. No hashtag walls; no outbound links in the invite note or the
+first message (that includes calendar links in message one).

@@ -88,4 +88,6 @@ DO MORE: the ones with a cost you paid, and a number.
 ```
 
 Then hand the conclusions to `/li-plan` so next week's plan is built on the
-user's own evidence rather than on defaults.
+user's own evidence rather than on defaults. Any rewrite or example post
+this skill offers follows the same mention, spacing, hashtag, and link
+rules as `/li-post`.

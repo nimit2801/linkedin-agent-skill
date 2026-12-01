@@ -60,7 +60,10 @@ does not owe a reply to a script.
 Grouped by bucket, counts first, drafts only for the buckets that get replies,
 each one humanized. Then the gate: this skill writes copy only. Sending
 happens through the user's existing approved path, after an explicit yes
-to the exact text.
+to the exact text. Named people and companies in a reply must be real
+clickable LinkedIn tags, never plain `@text` and never an invented
+profile; if tags cannot be resolved, leave names as written. Blank line
+between every paragraph in a multi-paragraph reply.
 
 ```
 INBOX  ·  52 items  ·  3 LEAD, 2 RECRUITER, 4 PEER, 2 ASK, 41 SPAM

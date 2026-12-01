@@ -78,3 +78,9 @@ remaining points need (usually recommendations, a real banner and posting
 history, none of which a rewrite can create).
 
 Nothing is saved to LinkedIn by this skill. The user pastes each section in.
+
+Named people and companies in a rewrite must be real, and if the pasting
+path supports native LinkedIn tags they should be clickable tags, never
+plain `@text`. Never invent a profile. Use a blank line between every
+paragraph in the about section. Profile fields are not the place for
+hashtag walls or outbound-link stuffing.

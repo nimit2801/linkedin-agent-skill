@@ -48,6 +48,12 @@ Then write in that order, and stop writing when the value stops.
   end, and it is an offer of help, not a pitch. Public value is what makes the
   next person DM you.
 - **To a pitch in your comments:** ignore it. Replying gives it reach.
+- **Mentions:** named people and companies in a reply must be real
+  clickable LinkedIn tags, never plain `@text`. Never invent a profile.
+  If the posting path cannot resolve tags, say so and leave names as
+  written. Names in the output block (`@Sarah Chen`) are operator labels
+  for which comment is being answered, not tags to invent.
+- **Blank lines** between every paragraph in a multi-paragraph reply.
 
 ## Output
 

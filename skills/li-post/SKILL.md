@@ -85,10 +85,17 @@ to the exact text.
   given you a number, ask for one rather than writing around the hole.
 - **No engagement bait.** "Thoughts?" and "Agree?" are dead. The closing
   question has to be one only this post could ask.
-- **Three hashtags maximum**, at the bottom, and only if they are real
-  categories someone follows.
-- **No links in the post body.** LinkedIn suppresses posts with outbound
-  links. Put the link in the first comment and say so in the receipt.
+- **Hashtags:** at most three, on their own last line, and only if they
+  are real categories someone follows. Put a blank line before that line.
+- **Blank lines** between every paragraph, including before the hashtag
+  line.
+- **Mentions:** named people and companies must be real clickable LinkedIn
+  tags, never plain `@text`. Never invent a profile. If the posting path
+  cannot resolve tags, say so and leave names as written.
+- **Links:** outbound links in the body can reduce reach. Prefer putting a
+  supporting URL in the first comment, and say so in the receipt. If the
+  post is a video, clip, or livestream that needs the URL in-feed, keep
+  the link and say so.
 - **Never fabricate.** No invented metrics, clients, revenue figures or
   outcomes under the user's name, even as a placeholder. If a number is
   needed and unknown, leave `{{your number}}` in the draft and flag it.

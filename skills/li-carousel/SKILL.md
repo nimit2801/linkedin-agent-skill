@@ -71,3 +71,9 @@ lines above it, which is the actual hook in the feed. Run both through
 This skill writes copy and, after the user approves it, can build the PDF.
 It uploads nothing. Publishing happens through the user's existing approved
 path, after an explicit yes to the exact post text and file.
+
+The accompanying post text follows the same rules as `/li-post`: a blank
+line between every paragraph; at most three hashtags, on their own last
+line; named people and companies as real clickable LinkedIn tags, never
+plain `@text` and never an invented profile; links in the first comment
+unless this is a video, clip, or livestream that needs the URL in-feed.

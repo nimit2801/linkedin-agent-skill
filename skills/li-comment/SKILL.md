@@ -51,6 +51,14 @@ Pick by what the post actually is. Never default to type 1.
   topic, it is not a comment, it is noise.
 - **Disagreement is allowed and works**, but the agreement has to come first
   and be real.
+- **Mentions:** named people and companies must be real clickable LinkedIn
+  tags, never plain `@text`. Never invent a profile. If the posting path
+  cannot resolve tags, say so and leave names as written.
+- **Blank lines** between every paragraph when a comment is more than one.
+- **Hashtags:** usually none in a comment. If used, at most three, on their
+  own last line.
+- **Links:** prefer no outbound link in the comment body. If a URL is
+  needed, say so; do not invent one.
 
 ## Output
 

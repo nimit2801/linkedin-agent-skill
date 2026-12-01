@@ -94,4 +94,6 @@ Say "write Tuesday" and I will draft it.
 Write the plan to `~/.linkedin-agent/plan.md` so the other skills can read it.
 Writing a time into the plan schedules nothing. This skill writes the plan
 only. Publishing happens through the user's existing approved path, after
-an explicit yes to each post's exact text.
+an explicit yes to each post's exact text. When a slot is drafted through
+`/li-post`, it follows that skill's mention, spacing, hashtag, and link
+rules.
