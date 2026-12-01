@@ -19,3 +19,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+This repository is an adaptation of the writing and humanizer skills from
+Jake Schincariol's linkedin-agent-skill (MIT), as forked by PostZen at
+https://github.com/postzen-dev/linkedin-agent-skill. The PostZen MCP
+publishing layer, plugin manifests, and any third-party account or API
+requirements have been removed. The remaining helper scripts run locally
+and do not call a network.

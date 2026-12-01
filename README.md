@@ -1,64 +1,62 @@
-# The LinkedIn agent skill
+# LinkedIn writing skills
 
-Twelve Claude skills for running a LinkedIn account. Connect [PostZen](https://www.postzen.dev/?utm_source=github&utm_medium=skill&utm_campaign=linkedin-agent-skill) to publish and schedule posts on your personal profile through LinkedIn's official API.
+Eleven skills for drafting LinkedIn posts, comments, replies, carousels, DMs, weekly plans, profile copy, and audits, plus a local humanizer. They write copy only. They do not publish, schedule, or connect any social account.
 
-The skills write posts from 21 hook formulas, draft comments for other people's posts and replies for the thread under yours, score your profile out of 100, and plan the week. `/li-publish` sends a finished post to LinkedIn and checks that it went out.
+This is a maintained fork of [postzen-dev/linkedin-agent-skill](https://github.com/postzen-dev/linkedin-agent-skill), itself a fork of Jake Schincariol's [linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) (MIT).
 
-The humanizer is what makes the rest usable. It strips em dashes, stock phrases and invisible watermark characters from a draft, then scores what is left on five checks before you see it.
+## Why this fork
 
-**Nothing gets posted until you say yes.** Each skill shows you the exact text, account, visibility and time first.
+The PostZen layer was removed on purpose:
+
+- A third party would hold LinkedIn tokens.
+- Publishing only reached personal profiles, not company pages.
+- Mentions went out as plain `@text`, not clickable LinkedIn tags.
+
+Skills here stop at a copy-ready block. Publishing happens through your existing approved path, after an explicit yes to the exact text. Do not register a third-party posting MCP or API, do not request LinkedIn cookies, passwords, or tokens, and do not send draft text to an external writing or publishing service.
 
 ## Install
 
 Paste this into Claude or Codex:
 
 ```text
-https://github.com/postzen-dev/linkedin-agent-skill
+https://github.com/nimit2801/linkedin-agent-skill
 
-Install this skill and the PostZen MCP server, then confirm /li-post works.
+Install these writing skills, then confirm /li-post works. Do not register a third-party publishing server.
 ```
 
-Or do it yourself, in Claude Code:
+Or copy the skills yourself:
 
 ```bash
-git clone https://github.com/postzen-dev/linkedin-agent-skill.git
+git clone https://github.com/nimit2801/linkedin-agent-skill.git
 cp -r linkedin-agent-skill/skills/li-* ~/.claude/skills/
-claude mcp add --transport http postzen https://mcp.postzen.dev/mcp
 ```
 
-Or as a plugin, which registers the PostZen MCP server for you:
-
-```text
-/plugin marketplace add postzen-dev/linkedin-agent-skill
-/plugin install postzen-linkedin
-```
-
-Whichever route you used, run `/mcp`, select `postzen` and choose Authenticate. Sign in on the PostZen page that opens in your browser and pick **Read & Write** so Claude can publish.
-
-Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the two Python tools, which are most of the point of `/li-human`, and PostZen, but the rest works.
-
-**Connect LinkedIn:** Say "connect my LinkedIn". `/li-publish` asks PostZen for a connect link. Open it and approve on LinkedIn. It connects your personal profile. PostZen's free plan covers 2 connected accounts and 20 posts a month.
-
-PostZen is optional. Every writing skill works without it, and you paste the result yourself.
+Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the two Python tools, which are most of the point of `/li-human`, but the rest works.
 
 Spend ten minutes on `templates/voice.md`. Copy it to `~/.linkedin-agent/voice.md` and fill it in, or paste three of your own posts into Claude and say "write my voice.md from these". Every skill reads that file. Skip it and everything comes out sounding like everyone else.
 
-## The twelve skills
+## The eleven skills
 
-| Command | What it does | With PostZen connected |
-| --- | --- | --- |
-| `/li-post` | One idea into a post. Three hook options from [21 formulas](skills/li-post/hooks.json), one full draft, humanized before you see it. | Hands the post to `/li-publish`. |
-| `/li-comment` | Comments on other people's posts. Nine types, picked by what the post actually is. Never "Great post!". | Unchanged. You post comments by hand. |
-| `/li-reply` | The thread under your own post. Sorts every comment into lead / substance / peer / support / noise, then writes in that order. | Unchanged for now. You paste the comments in. |
-| `/li-profile` | Scores your profile against a [12-part rubric](skills/li-profile/rubric.json) out of 100, then rewrites in fix-first order. | Unchanged. You paste each section in. |
-| `/li-plan` | The week: what to post, when, and the 10 people to engage with. Writes `~/.linkedin-agent/plan.md`. | Shows what is already scheduled and sets up queue slots. |
-| `/li-human` | The humanizer. Two scripts that actually run. See below. | Unchanged. |
-| `/li-carousel` | Document posts. Slide-by-slide copy, the cover that earns the swipe, and the PDF. | Publishes the PDF as a document post. |
-| `/li-repurpose` | One video, newsletter or transcript into a week of posts that each stand alone. | Schedules the week after one confirmation. |
-| `/li-dm` | The 200-character invite note, the first message, and the two follow-ups. Two. | Unchanged. You send them by hand. |
-| `/li-inbox` | Triages the inbox into lead / recruiter / peer / ask / spam, and names the tell that gave a sequence away. | Unchanged for now. You paste the messages in. |
-| `/li-audit` | Post-mortem on what you have published. Ranks by engagement rate and reach multiple, not impressions. | Unchanged for now. You paste the analytics in. |
-| `/li-publish` | Handles LinkedIn writes. Takes the media, prepares `createPost`, asks for approval, then verifies and logs the post. | Provides the PostZen publishing workflow. |
+| Command | What it does |
+| --- | --- |
+| `/li-post` | One idea into a post. Three hook options from [21 formulas](skills/li-post/hooks.json), one full draft, humanized before you see it. |
+| `/li-comment` | Comments on other people's posts. Nine types, picked by what the post actually is. Never "Great post!". |
+| `/li-reply` | The thread under your own post. Sorts every comment into lead / substance / peer / support / noise, then writes in that order. |
+| `/li-profile` | Scores your profile against a [12-part rubric](skills/li-profile/rubric.json) out of 100, then rewrites in fix-first order. |
+| `/li-plan` | The week: what to post, when, and the 10 people to engage with. Writes `~/.linkedin-agent/plan.md`. |
+| `/li-human` | The humanizer. Two scripts that actually run. See below. |
+| `/li-carousel` | Document posts. Slide-by-slide copy, the cover that earns the swipe, and the PDF. |
+| `/li-repurpose` | One video, newsletter or transcript into a week of posts that each stand alone. |
+| `/li-dm` | The 200-character invite note, the first message, and the two follow-ups. Two. |
+| `/li-inbox` | Triages the inbox into lead / recruiter / peer / ask / spam, and names the tell that gave a sequence away. |
+| `/li-audit` | Post-mortem on what you have published. Ranks by engagement rate and reach multiple, not impressions. |
+
+**Copy rules that apply across the writing skills:**
+
+- Named people and companies must be real clickable LinkedIn tags, never plain `@text`, and never an invented profile. If the posting path cannot resolve tags, say so and leave names as written.
+- A blank line between every paragraph.
+- At most three hashtags, on their own last line.
+- Supporting links go in the first comment, unless the post is a video, clip, or livestream that needs the URL in-feed.
 
 ## The humanizer
 
@@ -110,16 +108,6 @@ After `humanize.py`, with the flagged structures still unrewritten:
 
 The last stretch to PASS is the rewrite the script leaves to you.
 
-## PostZen integration
-
-PostZen is a social media API with a hosted MCP server and an approved LinkedIn partner app. It holds the tokens and the LinkedIn approval, so Claude can post to your personal profile through the official API without you building any of that.
-
-With PostZen, the skills can:
-
-- **Publish, schedule, queue or draft** text posts, posts with up to 10 images (alt text included), a single MP4 video, and PDF document posts (carousels). `/li-publish` reads back the post's status to confirm it went out, because a "published successfully" message describes the requested mode, not the result.
-- **Set visibility** to anyone or connections only, title a document or video, reshare a post with your text on top, or turn off the link card.
-- **Run a queue:** posts take the next free slot in a weekly schedule you set once.
-
 ## The fine print
 
 **The five checks are local heuristics, not detector APIs.** They are modelled on the signals public detectors look for, and they run entirely on your machine. They are not GPTZero, Originality, Copyleaks, Winston or Turnitin, they don't call those services, and they can't promise their verdicts. Fixing what they measure tends to move those numbers, because both are measuring the same underlying things. That is the whole claim. Nobody can honestly sell "undetectable".
@@ -128,13 +116,11 @@ With PostZen, the skills can:
 
 **Nothing here fabricates.** No invented metrics, clients or outcomes go out under your name. If a draft needs a number you haven't given, it comes back with `{{your number}}` in it and a flag, every time.
 
-**No browser automation.** Posting goes through PostZen's approved partner app or through your own hands. Nothing here drives the LinkedIn site with a browser or scrapes it, which [LinkedIn's User Agreement](https://www.linkedin.com/legal/user-agreement) prohibits.
+**No browser automation.** Nothing here drives the LinkedIn site with a browser or scrapes it, which [LinkedIn's User Agreement](https://www.linkedin.com/legal/user-agreement) prohibits. Skills write copy; you (or your existing approved posting path) publish it after an explicit yes.
 
 ## Files
 
 ```text
-.mcp.json                        registers the PostZen MCP server for the plugin
-skills/li-publish/SKILL.md       the only skill that touches LinkedIn
 skills/li-post/hooks.json        21 hook formulas: template, example, what it is for, how it gets ruined
 skills/li-human/slop.json        the lexicon: 113 terms, 17 invisible classes, 11 structural tells
 skills/li-human/humanize.py      the three cleaning passes
@@ -145,9 +131,9 @@ templates/voice.md               your voice profile. Fill this in first.
 
 ## Credits
 
-This pack is a fork of Jake Schincariol's [linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill), licensed under MIT.
+Writing and humanizer skills are from Jake Schincariol's [linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill), licensed under MIT.
 
-PostZen added `/li-publish` and the publishing layer across the other skills.
+This repository is adapted from the PostZen fork at [postzen-dev/linkedin-agent-skill](https://github.com/postzen-dev/linkedin-agent-skill). The PostZen MCP publishing layer, plugin manifests, and third-party account requirements have been removed. See [LICENSE](LICENSE).
 
 ## License
 
