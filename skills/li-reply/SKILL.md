@@ -18,10 +18,8 @@ skill sorts before it writes.
 ## Input
 
 The user pastes the comments, ideally with names and roles. Screenshots are
-fine. Do not scrape the thread with a browser tool.
-
-PostZen cannot read or reply to LinkedIn comments yet (waiting on LinkedIn's
-approval), so this skill stays paste-based even with PostZen connected.
+fine. Do not scrape the thread with a browser tool. This skill stays
+paste-based.
 
 ## Triage first
 
@@ -77,5 +75,6 @@ NOISE  (1)
 Skipped: an agency pitch. Replying gives it reach.
 ```
 
-Then the gate: **nothing is posted until the user says yes.** They paste the
-replies themselves.
+Then the gate: **nothing is posted until the user says yes.** This skill
+writes copy only. Publishing happens through the user's existing approved
+path, after an explicit yes to the exact text.

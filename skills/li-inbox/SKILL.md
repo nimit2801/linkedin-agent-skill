@@ -16,10 +16,8 @@ what is worth writing.
 ## Input
 
 The user pastes the messages. Screenshots are fine. Do not log into their
-account or read their inbox with a browser tool.
-
-PostZen cannot read the LinkedIn inbox or send messages yet (waiting on
-LinkedIn's approval), so this stays paste-based even with PostZen connected.
+account or read their inbox with a browser tool. This skill stays
+paste-based.
 
 ## Sort into five
 
@@ -60,7 +58,9 @@ does not owe a reply to a script.
 ## Output
 
 Grouped by bucket, counts first, drafts only for the buckets that get replies,
-each one humanized. Then the gate: the user sends them.
+each one humanized. Then the gate: this skill writes copy only. Sending
+happens through the user's existing approved path, after an explicit yes
+to the exact text.
 
 ```
 INBOX  ·  52 items  ·  3 LEAD, 2 RECRUITER, 4 PEER, 2 ASK, 41 SPAM
